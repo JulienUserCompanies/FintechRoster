@@ -1,0 +1,23 @@
+{
+  // The FinTech Roster: static directory + shared lead inbox (same setup as supplychecked).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fintechroster",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/admin", "/admin/*"]
+  },
+  "vars": { "SITE": "fintechroster.com" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "leads", "database_id": "f8cc096b-61e3-417d-8de3-9a4100d6da24" }
+  ],
+  "routes": [
+    { "pattern": "fintechroster.com", "custom_domain": true },
+    { "pattern": "www.fintechroster.com", "custom_domain": true }
+  ],
+  "observability": { "enabled": true }
+}
