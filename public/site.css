@@ -184,3 +184,14 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
   .secgrid,.snap,.minis{grid-template-columns:1fr}
 }
 @media(max-width:600px){.kpis{grid-template-columns:1fr 1fr;gap:10px}.kpi{padding:14px}.brow{grid-template-columns:110px minmax(0,1fr) 24px}.topbar .btn.sm{display:none}}
+
+/* top navigation (home, profiles, utility pages) */
+.topnav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tn{display:flex;align-items:center;gap:20px;min-height:64px}
+.tbrand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;flex:none}
+.tlinks{display:flex;gap:4px;overflow-x:auto;flex:1;justify-content:center}
+.tlinks a{padding:10px 12px;border-radius:999px;font-size:14px;font-weight:500;color:var(--mute);white-space:nowrap;flex:none}
+.tlinks a:hover{color:var(--ink);background:var(--soft)}
+.tlinks a[aria-current=page]{color:var(--ink);background:var(--chip)}
+.plain{min-height:100vh;display:flex;flex-direction:column}.plain>main{flex:1}
+@media(max-width:860px){.tn{flex-wrap:wrap;gap:6px;padding-top:10px;padding-bottom:6px}.tlinks{order:3;flex-basis:100%;justify-content:flex-start}.tn .btn.sm{margin-left:auto}}
