@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For companies | The Fintech Roster</title>
+<meta name="description" content="List a fintech, paytech, regtech or insurtech company on The Fintech Roster, correct an existing listing, or ask about a featured placement.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://fintechroster.com/for-companies/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Fintech Roster">
+<meta property="og:title" content="For companies | The Fintech Roster">
+<meta property="og:description" content="List a fintech, paytech, regtech or insurtech company on The Fintech Roster, correct an existing listing, or ask about a featured placement.">
+<meta property="og:url" content="https://fintechroster.com/for-companies/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<header class="topnav"><div class="wrap tn">
+  <a class="tbrand" href="/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--ac)"><circle cx="12" cy="12" r="9"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>The Fintech Roster</span></a>
+  <nav class="tlinks" aria-label="Main"><a href="/directory/">Directory</a><a href="/directory/fintech/">Fintech</a><a href="/directory/paytech/">Paytech</a><a href="/directory/regtech/">Regtech</a><a href="/directory/insurtech/">Insurtech</a><a href="/blog/">Blog</a><a href="/trends/">Trends</a></nav>
+  <a class="btn pill sm" href="/for-companies/">List your company</a>
+</div></header>
+<div class="plain">
+
+<main class="wrap" style="padding:clamp(32px,5vw,56px) max(4vw,16px) 0;max-width:760px">
+  <p class="mute" style="font-size:14px;margin-bottom:4px"><a href="/" style="color:var(--mute)">Home</a> / For companies</p>
+  <span class="tag pill">For companies</span>
+  <h1 style="margin-bottom:14px">List your company, or fix what we show</h1>
+  <p class="lede" style="margin:0 0 8px;max-width:none">Regulated firms and software vendors use The Fintech Roster's directory to find each other. Your basic listing is based on your own regulator record or certificate, it's free, and you can't pay to change the facts we show about it.</p>
+
+<section class="wrap" style="padding:clamp(24px,4vw,40px) max(4vw,16px) 8px;max-width:760px">
+  <div class="k">Get listed or correct your details</div>
+  <p class="mute" style="margin:0 0 28px;max-width:560px">Send us your sector, services, regulator or certificate details and a link to the page that shows them &#8212; the FCA register, another regulator's register, or your ISO 27001/PCI DSS/SOC&nbsp;2 evidence. We check and add or update listings within a week.</p>
+  <div class="k">Feature your listing</div>
+  <p class="mute" style="margin:0;max-width:560px">A featured listing puts you at the top of your sector pages and sends matched buyer briefs straight to you. Featured listings are always labelled, and a regulated firm's placement is reviewed before it goes live. We're setting this up now &#8212; use the form below and tell us you're interested, and we'll be in touch with the terms.</p>
+</section>
+
+<section class="wrap" id="list" style="padding:clamp(24px,4vw,48px) max(4vw,16px) clamp(48px,6vw,80px);max-width:560px">
+  <form id="lf" method="post" action="/api/lead" novalidate>
+    <input type="hidden" name="kind" value="listing"><input type="hidden" name="page" value="/for-companies/">
+    <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <label>Company name<input id="lcn" name="target" required autocomplete="organization"></label>
+    <div class="row2">
+      <label>Your name<input id="ln" name="name" required autocomplete="name"></label>
+      <label>Work email<input id="le" name="email" type="email" required autocomplete="email"></label>
+    </div>
+    <label>Company website<input id="lu" name="homepage" type="url" placeholder="https://" autocomplete="url"></label>
+    <label>What would you like to do?
+      <select id="lk" name="request_type">
+        <option value="Add a new listing">Add a new listing</option>
+        <option value="Feature my listing">Feature my listing</option>
+        <option value="Correct my details">Correct my details</option>
+        <option value="Something else">Something else</option>
+      </select>
+    </label>
+    <label>Sector, services, regulator or certificate details<textarea id="lt" name="need" rows="4" placeholder="e.g. E-money institution, FCA-authorised, UK and EEA; link to our FCA register entry"></textarea></label>
+    <label class="toggle" style="font-weight:400"><input type="checkbox" id="lc" name="consent" required> I agree that The Fintech Roster may store my request and contact me about it.</label>
+    <button class="btn dark" type="submit">Send to the Fintech Roster team</button>
+    <div id="lmsg" hidden></div>
+  </form>
+</section>
+</main>
+<footer><div class="wrap">
+  <span>&copy; 2026 The Fintech Roster &middot; Independent directory, not affiliated with any regulator or standards body. Not financial advice.</span>
+  <span><a href="/directory/" style="color:var(--mute)">Directory</a> &middot; <a href="/blog/" style="color:var(--mute)">Blog</a> &middot; <a href="/trends/" style="color:var(--mute)">Trends</a> &middot; <a href="/directory/fintech/" style="color:var(--mute)">Fintech</a> &middot; <a href="/directory/paytech/" style="color:var(--mute)">Paytech</a> &middot; <a href="/directory/regtech/" style="color:var(--mute)">Regtech</a> &middot; <a href="/directory/insurtech/" style="color:var(--mute)">Insurtech</a></span>
+</div></footer>
+</div>
+<script>
+{const LIVE=true;const $=s=>document.querySelector(s);const f=$('#lf');if(f)f.addEventListener('submit',e=>{const m=$('#lmsg');
+const ok=$('#lcn').value.trim()&&$('#ln').value.trim()&&/^\S+@\S+\.\S+$/.test($('#le').value.trim())&&$('#lc').checked;
+if(ok&&LIVE)return;e.preventDefault();m.hidden=false;m.className='ok-msg';m.style.cssText=ok?'':'background:var(--warnSoft);color:var(--warn)';
+m.textContent=ok?'Preview only: on fintechroster.com this sends your request to our inbox.':'Add your company name, your name, a valid work email and tick the consent box.'});}
+</script>
+</body>
+</html>

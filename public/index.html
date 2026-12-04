@@ -27,7 +27,7 @@
 <header class="topnav"><div class="wrap tn">
   <a class="tbrand" href="/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--ac)"><circle cx="12" cy="12" r="9"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>The Fintech Roster</span></a>
   <nav class="tlinks" aria-label="Main"><a href="/directory/">Directory</a><a href="/directory/fintech/">Fintech</a><a href="/directory/paytech/">Paytech</a><a href="/directory/regtech/">Regtech</a><a href="/directory/insurtech/">Insurtech</a><a href="/blog/">Blog</a><a href="/trends/">Trends</a></nav>
-  <a class="btn pill sm" href="/#brief">List your company</a>
+  <a class="btn pill sm" href="/for-companies/">List your company</a>
 </div></header>
 <div class="plain">
 
@@ -128,7 +128,7 @@
       <div class="k">Get matched</div>
       <h2>Looking for a regulated partner?</h2>
       <p class="mute">Tell us what you need: a payments provider, an e-money partner, KYC, insurance cover or software your auditor will accept. We'll point you to checked options that fit.</p>
-      <p class="mute" style="font-size:14px">Running a fintech or vendor? Use the same form to ask for a listing or correct your details.</p>
+      <p class="mute" style="font-size:14px">Running a fintech or vendor? <a href="/for-companies/">List your company</a> or correct your details instead.</p>
     </div>
     <form id="bf" method="post" action="/api/lead" novalidate>
       <input type="hidden" name="kind" value="brief"><input type="hidden" name="page" value="/">
@@ -144,10 +144,25 @@
     </form>
   </div>
 </section>
+
+<section class="wrap" id="newsletter" style="padding:0 max(4vw,16px) clamp(48px,6vw,80px);max-width:520px">
+  <div class="k">Stay checked</div>
+  <h2>New listings and re-checks, monthly</h2>
+  <p class="mute" style="margin:0 0 20px">A monthly email when companies are added, re-checked, or a certificate changes.</p>
+  <form id="nf" method="post" action="/api/lead" novalidate>
+    <input type="hidden" name="kind" value="newsletter"><input type="hidden" name="page" value="/">
+    <input type="hidden" name="consent" value="on">
+    <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <label>Email<input id="nem" name="email" type="email" required autocomplete="email"></label>
+    <button class="btn dark" type="submit">Sign up free</button>
+    <div id="nmsg" hidden></div>
+  </form>
+  <p class="mute" style="font-size:13px;margin-top:10px">Send me the monthly email. Unsubscribe any time.</p>
+</section>
 </main>
 <footer><div class="wrap">
   <span>© 2026 The Fintech Roster · Independent directory, not affiliated with any regulator or standards body. Not financial advice.</span>
-  <span><a href="/directory/" style="color:var(--mute)">Directory</a> · <a href="/blog/" style="color:var(--mute)">Blog</a> · <a href="/trends/" style="color:var(--mute)">Trends</a> · <a href="/directory/fintech/" style="color:var(--mute)">Fintech</a> · <a href="/directory/paytech/" style="color:var(--mute)">Paytech</a> · <a href="/directory/regtech/" style="color:var(--mute)">Regtech</a> · <a href="/directory/insurtech/" style="color:var(--mute)">Insurtech</a></span>
+  <span><a href="/directory/" style="color:var(--mute)">Directory</a> · <a href="/for-companies/" style="color:var(--mute)">For companies</a> · <a href="/blog/" style="color:var(--mute)">Blog</a> · <a href="/trends/" style="color:var(--mute)">Trends</a> · <a href="/directory/fintech/" style="color:var(--mute)">Fintech</a> · <a href="/directory/paytech/" style="color:var(--mute)">Paytech</a> · <a href="/directory/regtech/" style="color:var(--mute)">Regtech</a> · <a href="/directory/insurtech/" style="color:var(--mute)">Insurtech</a></span>
 </div></footer>
 </div>
 <script>
@@ -155,6 +170,10 @@
 const ok=$('#bn').value.trim()&&/^\S+@\S+\.\S+$/.test($('#be').value.trim())&&$('#bc').checked;
 if(ok&&LIVE)return;e.preventDefault();m.hidden=false;m.className='ok-msg';m.style.cssText=ok?'':'background:var(--warnSoft);color:var(--warn)';
 m.textContent=ok?'Preview only: on fintechroster.com this sends your brief to our inbox.':'Add your name, a valid work email and tick the consent box.'});}
+{const LIVE=true;const $=s=>document.querySelector(s);const f=$('#nf');if(f)f.addEventListener('submit',e=>{const m=$('#nmsg');
+const ok=/^\S+@\S+\.\S+$/.test($('#nem').value.trim());
+if(ok&&LIVE)return;e.preventDefault();m.hidden=false;m.className='ok-msg';m.style.cssText=ok?'':'background:var(--warnSoft);color:var(--warn)';
+m.textContent=ok?'Preview only: on fintechroster.com this sends your signup to our list.':'Add a valid email address.'});}
 </script>
 </body>
 </html>
