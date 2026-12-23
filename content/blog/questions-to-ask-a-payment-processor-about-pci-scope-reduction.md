@@ -1,0 +1,58 @@
+---
+{
+  "title": "7 questions to ask a payment processor about tokenization, hosted fields and SAQ eligibility",
+  "description": "A buyer's checklist for confirming that tokenization and hosted fields actually shrink your PCI DSS scope, not just your paperwork, and that you're on the right SAQ.",
+  "date": "2026-12-23",
+  "sector": "Paytech",
+  "kind": "listicle",
+  "answer": "Ask your processor to show, not just claim, that card data never touches your own servers: confirm their tokens are one-way and can't be reversed outside their vault, confirm your checkout page qualifies as a true hosted field or redirect under PCI SSC's own iframe rules, ask for their current PCI DSS Attestation of Compliance, and check which Self-Assessment Questionnaire you are actually eligible for under PCI DSS v4.0.1 — the rules changed in 2025, and a feature you add later (saved cards, extra marketing scripts) can quietly move you to a bigger one.",
+  "faq": [
+    { "q": "Does using a tokenization provider automatically qualify us for SAQ A?", "a": "No. Stripe's own guidance on tokenization warns that many businesses wrongly assume any tokenization solution qualifies them for SAQ A. Eligibility depends on whether raw card data ever passes through your own server or scripts before it is tokenized, not on the strength of the tokenization itself." },
+    { "q": "What changed in PCI DSS v4.0.1 for SAQ A merchants?", "a": "Adyen's PCI DSS compliance guide confirms that requirements 6.4.3 (payment-page script management) and 11.6.1 (change- and tamper-detection) were removed from the new SAQ A, effective 31 March 2025. Those two requirements still apply to merchants that complete SAQ D or present an Attestation of Compliance after an onsite assessment." },
+    { "q": "Does an iframe automatically keep us off the hook for the whole payment page?", "a": "Only if every element of the page is supplied directly by a PCI DSS-validated third party. PCI SSC's FAQ on iframe payment pages states that content must \"originate only and directly from a PCI DSS validated third-party service provider\" to be contained in what counts as the payment page for SAQ A; anything the merchant adds to that page removes SAQ A eligibility." },
+    { "q": "Is encryption the same as tokenization for scope purposes?", "a": "No. Stripe's guidance says an encrypted PAN generally stays in PCI DSS scope unless the storing system has no access to the decryption keys, while a properly generated one-way token cannot be mathematically reversed, so systems holding only the token can sit outside the cardholder data environment." }
+  ],
+  "sources": [
+    { "title": "Stripe: PCI compliance tokenization — why tokens reduce scope while encryption doesn't", "url": "https://stripe.com/resources/more/pci-compliance-tokenization" },
+    { "title": "PCI Security Standards Council FAQ: How is the payment page determined for SAQ A merchants using iframe?", "url": "https://www.pcisecuritystandards.org/faq/articles/Frequently_Asked_Question/how-is-the-payment-page-determined-for-saq-a-merchants-using-iframe" },
+    { "title": "PCI Security Standards Council FAQ: What is the intent of the SAQ eligibility criteria?", "url": "https://www.pcisecuritystandards.org/faq/articles/Frequently_Asked_Question/what-is-the-intent-of-the-saq-eligibility-criteria" },
+    { "title": "PCI Security Standards Council: SAQs for PCI DSS v4.0.1 bulletin", "url": "https://pcisecuritystandards.org/wp-content/uploads/2024/10/SAQs_for_PCI_DSS_v4.0.1_Bulletin.pdf" },
+    { "title": "Adyen: SAQ A eligibility (PCI DSS compliance guide)", "url": "https://docs.adyen.com/development-resources/pci-dss-compliance-guide/saq-a-eligibility" }
+  ]
+}
+---
+Every payment processor's sales deck says the same thing: "our tokenization and hosted fields take you out of PCI scope." That is sometimes true and sometimes only half true. The difference between SAQ A (around 20 questions) and SAQ A-EP or SAQ D (hundreds of questions, a full cardholder-data-environment review) usually comes down to a handful of technical details most sales teams gloss over. These seven questions get you past the marketing claim to the actual control.
+
+## 1. Does raw card data ever touch our servers, even briefly, before tokenization?
+
+This is the single biggest scope question, and it has nothing to do with how good the tokenization is. Stripe's own guidance on PCI compliance and tokenization warns that if raw card data still passes through a business's own server, "even briefly, before tokenization," that server stays in a broader PCI DSS scope regardless of how strong the tokenization is afterward. Ask your processor to draw the data flow: where does the card number first exist in plaintext, and whose infrastructure is that?
+
+## 2. Is your token one-way, or could it be reversed outside your vault?
+
+Tokenization only reduces scope if the token has no exploitable value on its own. Per Stripe's explanation, a token generated by a reversible process, such as encryption with a recoverable key held elsewhere, does not qualify the same way a one-way, non-derivable token does. Ask whether tokens are format-preserving by unpredictable substitution or by a reversible formula, and ask who, besides the vault itself, could theoretically turn a token back into a card number.
+
+## 3. Who holds the token vault, and can we see your current PCI DSS Attestation of Compliance?
+
+The vault that maps tokens back to real card numbers must itself be fully PCI DSS assessed, with network segmentation, strict role-based access to the mapping, and logging of every detokenization event. If your processor runs that vault, their own compliance status becomes part of your risk. Ask for their current Attestation of Compliance (AOC) and the date it was signed — an AOC that has lapsed puts your own scope-reduction claim at risk along with it.
+
+## 4. Does every element on our checkout page originate directly from you, or does anything of ours sit inside it?
+
+This is where "we use your iframe" integrations most often fail in practice. PCI SSC's own FAQ on how the payment page is determined for SAQ A merchants using an iframe states that content must "originate only and directly from a PCI DSS validated third-party service provider" to be considered inside the iframe's protected boundary; anything the merchant adds to that page, inside or outside the iframe, can remove SAQ A eligibility entirely. Ask your processor to confirm, in writing, which fields, scripts and visual elements on your checkout page come from them and which (if any) come from you or a third party you added.
+
+## 5. Which SAQ are we actually eligible for today, under the current PCI DSS version?
+
+The eligibility rules changed in 2025. PCI SSC's bulletin on SAQs for PCI DSS v4.0.1 confirms the Council clarified SAQ eligibility criteria for SAQ A, SAQ A-EP and SAQ C-VT, and separately changed which requirements sit inside SAQ A. Adyen's own PCI DSS compliance guide for merchants is explicit on the result: requirements 6.4.3 (payment-page script management) and 11.6.1 (change- and tamper-detection) were removed from the new SAQ A, effective 31 March 2025, and now apply only to merchants completing SAQ D or presenting an AOC from an onsite assessment. If your processor quoted you an SAQ type before that date, ask them to re-confirm it.
+
+## 6. If our checkout page is a redirect or hosted payment page rather than an iframe, does the same logic still apply?
+
+PCI SSC's FAQ on the intent of SAQ eligibility criteria makes clear that every SAQ besides SAQ D targets a specific, narrowly defined environment, and that "only system types defined in the eligibility criteria may be used in that environment." A full-page redirect to a processor's own hosted domain is generally the cleanest route to SAQ A, since nothing of the merchant's renders on the page at all — but ask your processor to confirm whether your specific integration (redirect, hosted field, or iframe) is the one their SAQ A claim actually describes, since the three are not interchangeable.
+
+## 7. What would break our eligibility if we add a feature later — saved cards, a loyalty widget, extra analytics scripts?
+
+SAQ eligibility is assessed at a point in time, and it is fragile to change. Adding a feature that touches the payment page, such as an on-site "save this card" option, a marketing pixel loaded on the same page, or a custom checkout element, can introduce exactly the kind of merchant-controlled script that PCI SSC's iframe guidance says disqualifies SAQ A. Ask your processor what kinds of future changes on your side — not theirs — would require you to re-assess your SAQ type, so a product decision six months from now doesn't quietly put you out of compliance.
+
+## Putting it together
+
+None of this is a reason to avoid tokenization and hosted checkout — used correctly, they remain the most reliable way for a smaller merchant to stay on a lighter-weight SAQ rather than a full assessment. But "reliable" depends on specifics a vendor's marketing page won't spell out on its own: where plaintext card data actually travels, whether the token can be reversed, what exactly renders on your checkout page, and which SAQ version's rules you are being scored against. Get the answers in writing, not just in the sales deck, and re-ask the data-flow question whenever your checkout page changes.
+
+Every paytech company in [The Fintech Roster directory](/directory/paytech/) lists its regulator, licence type and certifications, so you can check a processor's own compliance footing before you rely on its scope-reduction claims. Browse the [full directory](/directory/) across all four sectors, or [send us a brief](/#brief) and we'll point you to checked options.
